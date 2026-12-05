@@ -1,0 +1,585 @@
+/* ============================================================
+   style.css  —  To-Do Life Dashboard
+   Struktur:
+     1. CSS Custom Properties (variabel tema)
+     2. Reset & Base
+     3. Layout — Header, Dashboard Grid, Footer
+     4. Komponen — Card, Button, Input
+     5. Widget — Timer, To-Do, Quick Links
+     6. Dark Mode
+     7. Animasi & Transisi
+     8. Responsif (breakpoints)
+   ============================================================ */
+
+/* ---- 1. CSS Custom Properties ---- */
+:root {
+  /* Warna — Light Mode */
+  --color-bg:          #f0f4f8;
+  --color-surface:     #ffffff;
+  --color-surface-2:   #f7f9fc;
+  --color-border:      #dde3ec;
+  --color-text:        #1a202c;
+  --color-text-muted:  #718096;
+  --color-primary:     #4f46e5;
+  --color-primary-h:   #4338ca;
+  --color-secondary:   #0ea5e9;
+  --color-secondary-h: #0284c7;
+  --color-danger:      #ef4444;
+  --color-danger-h:    #dc2626;
+  --color-success:     #22c55e;
+  --color-warning-bg:  #fef9c3;
+  --color-warning-txt: #854d0e;
+  --color-done-txt:    #94a3b8;
+
+  /* Tipografi */
+  --font-base: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --text-xs:   0.75rem;
+  --text-sm:   0.875rem;
+  --text-base: 1rem;
+  --text-lg:   1.125rem;
+  --text-xl:   1.375rem;
+  --text-2xl:  1.75rem;
+  --text-4xl:  2.75rem;
+
+  /* Jarak & Bentuk */
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  18px;
+  --radius-full: 999px;
+  --gap:        1.25rem;
+  --shadow-sm:  0 1px 3px rgba(0,0,0,.08);
+  --shadow-md:  0 4px 16px rgba(0,0,0,.10);
+
+  /* Transisi */
+  --transition: 220ms ease;
+}
+
+/* Dark Mode variables — diterapkan pada body.dark */
+body.dark {
+  --color-bg:          #0f172a;
+  --color-surface:     #1e293b;
+  --color-surface-2:   #263347;
+  --color-border:      #334155;
+  --color-text:        #e2e8f0;
+  --color-text-muted:  #94a3b8;
+  --color-primary:     #818cf8;
+  --color-primary-h:   #6366f1;
+  --color-secondary:   #38bdf8;
+  --color-secondary-h: #0ea5e9;
+  --color-danger:      #f87171;
+  --color-danger-h:    #ef4444;
+  --color-success:     #4ade80;
+  --color-warning-bg:  #422006;
+  --color-warning-txt: #fde68a;
+  --color-done-txt:    #475569;
+  --shadow-sm:  0 1px 4px rgba(0,0,0,.3);
+  --shadow-md:  0 4px 20px rgba(0,0,0,.4);
+}
+
+/* ---- 2. Reset & Base ---- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-base);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.6;
+  transition: background-color var(--transition), color var(--transition);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+ul { list-style: none; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button { cursor: pointer; font-family: inherit; }
+
+/* ---- 3. Layout ---- */
+
+/* Header */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--gap);
+  padding: 1.75rem 2rem 1.5rem;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.header__greeting {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.header__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* Dashboard Grid */
+.dashboard {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--gap);
+  padding: var(--gap) 2rem;
+  align-items: start;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 1rem;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border);
+}
+
+/* ---- 4. Komponen — Card, Button, Input ---- */
+
+/* Card */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.card__title {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--radius-sm);
+  border: none;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition: background-color var(--transition), transform 80ms ease, opacity var(--transition);
+  white-space: nowrap;
+}
+
+.btn:active { transform: scale(0.97); }
+
+.btn--primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+.btn--primary:hover { background: var(--color-primary-h); }
+
+.btn--secondary {
+  background: var(--color-secondary);
+  color: #fff;
+}
+.btn--secondary:hover { background: var(--color-secondary-h); }
+
+.btn--ghost {
+  background: transparent;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+}
+.btn--ghost:hover {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+}
+
+.btn--danger {
+  background: transparent;
+  color: var(--color-danger);
+  border: 1px solid transparent;
+  padding: 0.3rem 0.6rem;
+  font-size: var(--text-xs);
+  border-radius: var(--radius-sm);
+}
+.btn--danger:hover {
+  background: var(--color-danger);
+  color: #fff;
+}
+
+.btn--sm {
+  padding: 0.4rem 0.85rem;
+  font-size: var(--text-sm);
+}
+
+/* Icon/toggle button (tema) */
+.btn--icon {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.1rem;
+  padding: 0;
+  transition: background-color var(--transition), transform var(--transition);
+}
+.btn--icon:hover {
+  background: var(--color-border);
+  transform: rotate(20deg);
+}
+
+/* Input */
+.input {
+  flex: 1;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-family: inherit;
+  color: var(--color-text);
+  background: var(--color-surface-2);
+  transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
+  min-width: 0; /* penting agar flex tidak overflow */
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 20%, transparent);
+  background: var(--color-surface);
+}
+
+/* ---- 5. Widget ---- */
+
+/* --- Greeting (Header) --- */
+.greeting__time {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.greeting__name {
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.greeting__date {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.greeting__clock {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+  letter-spacing: 0.04em;
+}
+
+/* Name editor */
+.name-editor {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.name-editor .input {
+  width: 180px;
+  flex: none;
+}
+
+/* --- Timer Widget --- */
+.card--timer {
+  text-align: center;
+}
+
+.timer__display {
+  font-size: var(--text-4xl);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--color-primary);
+  margin: 0.5rem 0 1.25rem;
+  transition: color var(--transition);
+}
+
+/* Warna timer berubah saat running */
+.timer__display.running {
+  color: var(--color-success);
+}
+
+.timer__controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* --- To-Do Widget --- */
+.todo__input-row {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+
+.todo__duplicate-msg {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-warning-txt);
+  background: var(--color-warning-bg);
+  border-radius: var(--radius-sm);
+  padding: 0.4rem 0.75rem;
+  margin-bottom: 0.75rem;
+  border-left: 3px solid #f59e0b;
+  transition: opacity var(--transition);
+}
+
+.todo__duplicate-msg.hidden {
+  display: none;
+}
+
+.todo__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+/* Scrollbar styling */
+.todo__list::-webkit-scrollbar { width: 5px; }
+.todo__list::-webkit-scrollbar-track { background: transparent; }
+.todo__list::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: var(--radius-full);
+}
+
+/* Task item */
+.todo__item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.75rem;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition), border-color var(--transition);
+  animation: slideIn 200ms ease;
+}
+
+.todo__item:hover {
+  border-color: var(--color-primary);
+}
+
+.todo__item.done {
+  opacity: 0.6;
+  border-color: var(--color-border);
+}
+
+/* Checkbox custom */
+.todo__checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2px solid var(--color-border);
+  border-radius: 4px;
+  flex-shrink: 0;
+  cursor: pointer;
+  position: relative;
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.todo__checkbox:checked {
+  background: var(--color-success);
+  border-color: var(--color-success);
+}
+
+.todo__checkbox:checked::after {
+  content: '';
+  position: absolute;
+  left: 2px; top: -1px;
+  width: 6px; height: 10px;
+  border: 2px solid #fff;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg);
+}
+
+/* Task text */
+.todo__text {
+  flex: 1;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  word-break: break-word;
+  transition: color var(--transition), text-decoration var(--transition);
+}
+
+.todo__item.done .todo__text {
+  text-decoration: line-through;
+  color: var(--color-done-txt);
+}
+
+/* Inline edit input */
+.todo__edit-input {
+  flex: 1;
+  padding: 0.2rem 0.5rem;
+  font-size: var(--text-sm);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: inherit;
+}
+
+.todo__edit-input:focus { outline: none; }
+
+/* Task action buttons */
+.todo__actions {
+  display: flex;
+  gap: 0.3rem;
+  flex-shrink: 0;
+}
+
+/* --- Quick Links Widget --- */
+.links__input-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.links__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* Link chip */
+.link__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.9rem 0.4rem 0.75rem;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text);
+  transition: background-color var(--transition), border-color var(--transition), transform 80ms ease;
+  animation: fadeIn 200ms ease;
+}
+
+.link__chip:hover {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+
+.link__chip a {
+  color: inherit;
+}
+
+/* Tombol hapus pada chip */
+.link__chip-delete {
+  background: none;
+  border: none;
+  font-size: 0.95rem;
+  line-height: 1;
+  color: inherit;
+  opacity: 0.6;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 0.1rem;
+  transition: opacity var(--transition);
+}
+
+.link__chip-delete:hover { opacity: 1; }
+
+/* ---- 6. Dark Mode — sudah via CSS variables, section ini untuk overrides tambahan ---- */
+body.dark .btn--ghost {
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+}
+
+/* ---- 7. Animasi ---- */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ---- 8. Responsif ---- */
+@media (max-width: 640px) {
+  .header {
+    padding: 1.25rem 1rem 1rem;
+    flex-direction: column;
+  }
+
+  .header__controls {
+    width: 100%;
+  }
+
+  .name-editor .input {
+    width: 100%;
+    flex: 1;
+  }
+
+  .dashboard {
+    grid-template-columns: 1fr;
+    padding: var(--gap) 1rem;
+  }
+
+  .timer__display {
+    font-size: 3rem;
+  }
+
+  .links__input-group {
+    flex-direction: column;
+  }
+
+  .links__input-group .input,
+  .links__input-group .btn {
+    width: 100%;
+  }
+}
+
+@media (min-width: 1200px) {
+  .dashboard {
+    grid-template-columns: 1fr 1.5fr 1.5fr;
+  }
+}
